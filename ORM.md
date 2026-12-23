@@ -1,4 +1,4 @@
-
+https://www.odoo.com/documentation/20.0/developer/reference/backend/orm.html
 
 # Business objects:
 Python class
