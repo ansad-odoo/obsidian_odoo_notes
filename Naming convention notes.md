@@ -1,4 +1,4 @@
-
+https://www.odoo.com/documentation/20.0/contributing/development/coding_guidelines.html
 
 
 # One2many and Many2many:

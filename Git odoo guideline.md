@@ -19,3 +19,6 @@
 - **[CLN]** for code cleanup;
 - **[LINT]** for linting passes;
 
+
+# Sources:
+https://www.odoo.com/documentation/20.0/contributing/development/git_guidelines.html

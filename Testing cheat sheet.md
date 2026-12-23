@@ -1,16 +1,21 @@
-
+# Sources:
+- https://docs.python.org/3/library/unittest.html
+- https://www.odoo.com/documentation/20.0/developer/tutorials/unit_tests.html
+- https://www.odoo.com/documentation/20.0/developer/reference/backend/testing.html#reference-testing
 # Main test codes:
 
 ## Setup main class for data of the whole test class:
 ```
 from odoo.tests import TransactionCase
-class EstateTestCase(TransactionCase):
-
-
+class MOduleTestCase(TransactionCase):
+	@classmethod
+	def setUpClass(cls):
+		# CREATE RECORDS in cls
+		pass
 
 ```
 
-## Create record:
+## Create test data:
 ### Normal record
 
 ```
@@ -60,6 +65,18 @@ if "foo".upper() != "FOO":
 	raise ValueError("Property A should have sold status!")
 ```
 
+### Multiple records assertion: 
+If you want to check if multiple records having good values, you can use `assertRecordValues`: 
+```
+self.assertRecordValues(
+	self.properties,
+	[
+	   {"name": "property_a", "total_area": 20},
+	   {"name": "property_b", "total_area": 50},
+	]
+)
+```
+
 ### Expected error:
 The test will pas if it raises a `userError` or subclass of `UserError` and it will fail if the insert succeeds without raising anything
 If you expect an Error and you want the test to pass if this error happend: 
@@ -77,7 +94,23 @@ with self.assertRaises(UserError):
 ```
 Here we are expecting UserError if `property_id=1` is creating an offer
 
+## Form:
 
+If we change a property in an Odoo module in python will not necessarily trigger the `@api.onchange`, so for the test purposes we use `Form` from `odoo.tests.common`
+
+Regular fields can be assigned directly: 
+```
+	f = Form(self.env['sales.order'])
+	f.partner_id = a_partner
+	so = f.save()
+```
+
+
+For `Many2one` fields, you have to assign a recordset 
+
+For `Many2many` the field itself is a `M2MProxy` and can be altered by adding or removing records
+
+For `One2many` are `O2MProxy`
 
 
 
