@@ -61,6 +61,7 @@ if "foo".upper() != "FOO":
 ```
 
 ### Expected error:
+The test will pas if it raises a `userError` or subclass of `UserError` and it will fail if the insert succeeds without raising anything
 If you expect an Error and you want the test to pass if this error happend: 
 ```
 with self.assertRaises(UserError):
