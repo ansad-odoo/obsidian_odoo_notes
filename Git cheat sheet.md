@@ -42,7 +42,7 @@ git merge <branch_1> -m "Merge branch_1 into main"
 ```
 Git will create a merge commit combinging the two branches together into main
 
-## Rebase branches:
+## Rebase:
 
 ```
 Before:  A --- B --- C          (main)
@@ -59,6 +59,48 @@ After `git switch feat && git rebase main`:
 ```
 git switch feat && git rebase main
 ```
+
+### Changing commit title: 
+
+#### Only last commit 
+If the commit you want to change is the last one, you can do amend: 
+```
+git commit --amend -m "New commit message"
+```
+If to push and it was pushed before: 
+```
+git push --force-with lease
+```
+
+#### Previous commit 
+You have to do `rebase` with `reword` or `r`
+1. First find the commit: 
+```
+git log --oneline --decorate -n 20
+# 20 is number to show 
+```
+2. Start a rebase from the parent of the desired commit 
+```
+git rebase -i <parent hash or commit hash^ >
+```
+3. In the editor change `pick` to `reword` or `r`
+4. Close save... 
+5. Force push if already pushed:  
+```
+git push --force-with-lease
+```
+
+### Squash commits 
+1. Check commits: 
+```
+git log --oneline -n <number>
+```
+
+2. Start rebase:
+```
+git 
+```
+
 
 # GIT Reset
 
